@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Locais de Ajuda - Instituto Amparo</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+    min-height:100vh;
+    padding:30px;
+    background:linear-gradient(
+        135deg,
+        #4a2099,
+        #5B21B6,
+        #8a50f0,
+        #b066f5
+    );
+    color:white;
+    animation:fadeIn .6s ease;
+}
+
+@keyframes fadeIn{
+    from{
+        opacity:0;
+        transform:translateY(10px);
+    }
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+.container{
+    max-width:1100px;
+    margin:auto;
+}
+
+.card{
+    background:rgba(255,255,255,.12);
+    backdrop-filter:blur(12px);
+    border-radius:25px;
+    padding:25px;
+    margin-bottom:20px;
+    border:1px solid rgba(255,255,255,.15);
+}
+
+h1{
+    margin-bottom:10px;
+}
+
+h2{
+    margin-bottom:15px;
+}
+
+p{
+    opacity:.95;
+    line-height:1.7;
+}
+
+input{
+    width:100%;
+    padding:15px;
+    border:none;
+    outline:none;
+    border-radius:12px;
+    margin:15px 0;
+    font-size:15px;
+}
+
+button{
+    border:none;
+    cursor:pointer;
+    padding:12px 20px;
+    border-radius:12px;
+    background:white;
+    color:#5B21B6;
+    font-weight:600;
+    transition:.25s;
+}
+
+button:hover{
+    transform:scale(1.05);
+}
+
+.resultado{
+    margin-top:15px;
+    background:rgba(255,255,255,.10);
+    padding:18px;
+    border-radius:15px;
+    min-height:70px;
+}
+
+.grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+    gap:15px;
+}
+
+.box{
+    background:rgba(255,255,255,.08);
+    padding:20px;
+    border-radius:15px;
+    transition:.3s;
+}
+
+.box:hover{
+    transform:translateY(-5px);
+    background:rgba(255,255,255,.15);
+}
+
+.mapa{
+    height:220px;
+    border-radius:15px;
+    background:rgba(255,255,255,.08);
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    text-align:center;
+
+    margin-top:15px;
+}
+
+.voltar{
+    display:inline-block;
+    margin-top:20px;
+
+    text-decoration:none;
+    color:white;
+
+    padding:12px 18px;
+
+    border-radius:12px;
+
+    background:rgba(255,255,255,.15);
+
+    transition:.25s;
+}
+
+.voltar:hover{
+    transform:scale(1.05);
+}
+
+@media(max-width:768px){
+
+    body{
+        padding:15px;
+    }
+
+    .card{
+        padding:20px;
+    }
+
+}
+
+</style>
+</head>
+<body>
+
+<div class="container">
+
+    <div class="card">
+
+        <h1>📍 Locais de Ajuda</h1>
+
+        <p>
+            Procure serviços de apoio e orientação.
+            Digite sua cidade para visualizar opções disponíveis.
+        </p>
+
+        <input
+        id="cidade"
+        placeholder="Digite sua cidade">
+
+        <button onclick="buscar()">
+            Buscar
+        </button>
+
+        <div id="res" class="resultado">
+
+            Digite uma cidade para começar.
+
+        </div>
+
+    </div>
+
+    <div class="card">
+
+        <h2>🚨 Canais Nacionais</h2>
+
+        <div class="grid">
+
+            <div class="box">
+                <strong>☎ 190</strong>
+                <br><br>
+                Polícia Militar
+            </div>
+
+            <div class="box">
+                <strong>☎ 180</strong>
+                <br><br>
+                Central de Atendimento à Mulher
+            </div>
+
+            <div class="box">
+                <strong>☎ 192</strong>
+                <br><br>
+                SAMU
+            </div>
+
+            <div class="box">
+                <strong>☎ 100</strong>
+                <br><br>
+                Direitos Humanos
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="card">
+
+        <h2>💡 Orientações Rápidas</h2>
+
+        <div class="grid">
+
+            <div class="box">
+
+                🚨 <strong>Estou em perigo imediato</strong>
+
+                <br><br>
+
+                Ligue para o 190 imediatamente.
+
+            </div>
+
+            <div class="box">
+
+                🧠 <strong>Preciso de apoio psicológico</strong>
+
+                <br><br>
+
+                Procure CAPS, CRAS ou atendimento especializado.
+
+            </div>
+
+            <div class="box">
+
+                📄 <strong>Quero registrar uma denúncia</strong>
+
+                <br><br>
+
+                Utilize a área de denúncia do Instituto Amparo.
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="card">
+
+        <h2>🗺️ Mapa</h2>
+
+        <div class="mapa">
+
+            Espaço reservado para um mapa futuramente.
+
+        </div>
+
+        <a
+        href="projeto.html"
+        class="voltar">
+
+            ← Voltar
+
+        </a>
+
+    </div>
+
+</div>
+
+<script>
+
+function buscar(){
+
+    let cidade =
+    document.getElementById("cidade")
+    .value
+    .toLowerCase()
+    .trim();
+
+    let res =
+    document.getElementById("res");
+
+    let locais = {
+
+        "fortaleza":
+        `
+        📍 Delegacia da Mulher<br><br>
+        📍 CRAS<br><br>
+        📍 CREAS<br><br>
+        ☎ Central 180
+        `,
+
+        "sobral":
+        `
+        📍 Delegacia da Mulher<br><br>
+        📍 CRAS<br><br>
+        ☎ Central 180
+        `,
+
+        "caucaia":
+        `
+        📍 Delegacia da Mulher<br><br>
+        📍 CREAS<br><br>
+        ☎ Central 180
+        `,
+
+        "santa quitéria":
+        `
+        📍 Delegacia<br><br>
+        📍 CRAS
+        `
+
+    };
+
+    if(cidade === ""){
+
+        res.innerHTML =
+        "Digite o nome de uma cidade.";
+
+        return;
+    }
+
+    res.innerHTML =
+    locais[cidade] ||
+    `
+    Não encontramos informações específicas para essa cidade.
+
+    <br><br>
+
+    ☎ Ligue para 180
+
+    <br><br>
+
+    📍 Procure a delegacia mais próxima.
+    `;
+
+}
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,605 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Espaço para Desabafo - Instituto Amparo</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+
+    background:linear-gradient(
+        135deg,
+        #4a2099,
+        #5B21B6,
+        #8a50f0,
+        #b066f5
+    );
+
+    min-height:100vh;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    padding:20px;
+
+    animation:fadeIn .6s ease;
+}
+
+@keyframes fadeIn{
+
+    from{
+        opacity:0;
+        transform:translateY(10px);
+    }
+
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+
+}
+
+.card{
+
+    width:100%;
+    max-width:950px;
+    height:88vh;
+
+    background:rgba(255,255,255,.12);
+    backdrop-filter:blur(12px);
+
+    border-radius:25px;
+
+    overflow:hidden;
+
+    display:flex;
+    flex-direction:column;
+
+    border:1px solid rgba(255,255,255,.15);
+
+}
+
+.topo{
+
+    padding:18px 20px;
+
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+
+    color:white;
+
+    background:rgba(255,255,255,.08);
+
+}
+
+.titulo{
+
+    font-size:1.1rem;
+    font-weight:600;
+
+}
+
+.botoes-topo{
+
+    display:flex;
+    gap:10px;
+
+}
+
+.btn-topo{
+
+    border:none;
+    cursor:pointer;
+
+    padding:10px 14px;
+
+    border-radius:10px;
+
+    background:white;
+
+    color:#5B21B6;
+
+    font-weight:600;
+
+    transition:.25s;
+
+}
+
+.btn-topo:hover{
+
+    transform:scale(1.05);
+
+}
+
+.chat{
+
+    flex:1;
+
+    overflow-y:auto;
+
+    padding:20px;
+
+    display:flex;
+    flex-direction:column;
+
+    gap:12px;
+
+}
+
+.user,
+.bot{
+
+    max-width:75%;
+
+    padding:14px 16px;
+
+    border-radius:16px;
+
+    animation:pop .2s ease;
+
+}
+
+@keyframes pop{
+
+    from{
+        opacity:0;
+        transform:scale(.95);
+    }
+
+    to{
+        opacity:1;
+        transform:scale(1);
+    }
+
+}
+
+.user{
+
+    align-self:flex-end;
+
+    background:white;
+
+    color:#5B21B6;
+
+}
+
+.bot{
+
+    align-self:flex-start;
+
+    background:rgba(255,255,255,.2);
+
+    color:white;
+
+}
+
+.hora{
+
+    display:block;
+
+    margin-top:6px;
+
+    font-size:11px;
+
+    opacity:.7;
+
+}
+
+.digitando{
+
+    font-style:italic;
+
+    opacity:.8;
+
+}
+
+.input-area{
+
+    display:flex;
+
+    gap:10px;
+
+    padding:15px;
+
+    background:rgba(255,255,255,.05);
+
+}
+
+input{
+
+    flex:1;
+
+    border:none;
+    outline:none;
+
+    padding:15px;
+
+    border-radius:12px;
+
+    font-size:15px;
+
+}
+
+.enviar{
+
+    border:none;
+
+    background:white;
+
+    color:#5B21B6;
+
+    padding:15px 22px;
+
+    border-radius:12px;
+
+    cursor:pointer;
+
+    font-weight:600;
+
+    transition:.25s;
+
+}
+
+.enviar:hover{
+
+    transform:scale(1.05);
+
+}
+
+.voltar{
+
+    text-align:center;
+
+    padding:12px;
+
+}
+
+.voltar a{
+
+    color:white;
+
+    text-decoration:none;
+
+}
+
+@media(max-width:768px){
+
+    .user,
+    .bot{
+
+        max-width:90%;
+
+    }
+
+    .topo{
+
+        flex-direction:column;
+
+        gap:10px;
+
+    }
+
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="card">
+
+<div class="topo">
+
+<div class="titulo">
+💜 Espaço para Desabafo
+</div>
+
+<div class="botoes-topo">
+
+<button
+class="btn-topo"
+onclick="limparChat()">
+Limpar
+</button>
+
+</div>
+
+</div>
+
+<div
+class="chat"
+id="chat">
+
+<div class="bot">
+
+Olá. Seja bem-vindo(a) ao Espaço para Desabafo.
+
+<br><br>
+
+Aqui você pode escrever livremente sobre o que está sentindo.
+
+<br><br>
+
+Não há julgamentos.
+
+<br><br>
+
+Às vezes colocar os sentimentos em palavras já é um passo importante.
+
+<br><br>
+
+O que gostaria de compartilhar hoje?
+
+<span
+class="hora"
+id="horaInicial">
+</span>
+
+</div>
+
+</div>
+
+<div class="input-area">
+
+<input
+id="msg"
+placeholder="Escreva o que está sentindo...">
+
+<button
+class="enviar"
+onclick="enviar()">
+
+Enviar
+
+</button>
+
+</div>
+
+<div class="voltar">
+
+<a href="projeto.html">
+
+← Voltar
+
+</a>
+
+</div>
+
+</div>
+<script>
+
+document.getElementById("horaInicial").innerHTML =
+obterHora();
+
+document
+.getElementById("msg")
+.addEventListener("keypress", function(e){
+
+    if(e.key === "Enter"){
+        enviar();
+    }
+
+});
+
+function obterHora(){
+
+    let agora = new Date();
+
+    return agora.toLocaleTimeString(
+        'pt-BR',
+        {
+            hour:'2-digit',
+            minute:'2-digit'
+        }
+    );
+}
+
+function enviar(){
+
+    let campo =
+    document.getElementById("msg");
+
+    let texto =
+    campo.value.trim();
+
+    if(!texto) return;
+
+    let chat =
+    document.getElementById("chat");
+
+    chat.innerHTML += `
+    <div class="user">
+
+        ${texto}
+
+        <span class="hora">
+            ${obterHora()}
+        </span>
+
+    </div>
+    `;
+
+    campo.value = "";
+
+    chat.scrollTop =
+    chat.scrollHeight;
+
+    let digitando =
+    document.createElement("div");
+
+    digitando.className =
+    "bot digitando";
+
+    digitando.id =
+    "digitando";
+
+    digitando.innerHTML =
+    "Instituto Amparo está digitando...";
+
+    chat.appendChild(digitando);
+
+    chat.scrollTop =
+    chat.scrollHeight;
+
+    setTimeout(()=>{
+
+        let aviso =
+        document.getElementById("digitando");
+
+        if(aviso){
+            aviso.remove();
+        }
+
+        responder(texto);
+
+    },1200);
+
+}
+
+function responder(texto){
+
+    let msg =
+    texto.toLowerCase();
+
+    let resposta =
+    "Obrigado por compartilhar isso comigo. Estou aqui para ouvir você.";
+
+    if(msg.includes("triste")){
+
+        resposta =
+        "Obrigado por compartilhar isso. Momentos difíceis podem ser pesados, mas falar sobre eles pode ajudar.";
+
+    }
+
+    else if(msg.includes("ansiedade")){
+
+        resposta =
+        "A ansiedade pode ser desgastante. Tente respirar lentamente e focar em uma coisa de cada vez.";
+
+    }
+
+    else if(msg.includes("medo")){
+
+        resposta =
+        "Sentir medo pode ser muito difícil. Você gostaria de me contar um pouco mais sobre o que está acontecendo?";
+
+    }
+
+    else if(msg.includes("sozinho")){
+
+        resposta =
+        "Muitas pessoas passam por momentos em que se sentem sozinhas. Compartilhar seus sentimentos pode ser um passo importante.";
+
+    }
+
+    else if(msg.includes("cansado")){
+
+        resposta =
+        "Parece que você está carregando muita coisa. Descansar e buscar apoio pode fazer diferença.";
+
+    }
+
+    else if(msg.includes("família")){
+
+        resposta =
+        "Questões familiares podem ser complexas. Se quiser, você pode me contar mais sobre a situação.";
+
+    }
+
+    else if(msg.includes("escola")){
+
+        resposta =
+        "A escola pode trazer bastante pressão às vezes. O que está te preocupando nesse momento?";
+
+    }
+
+    else if(msg.includes("amigos")){
+
+        resposta =
+        "Relacionamentos e amizades podem impactar muito nossos sentimentos. Quer conversar mais sobre isso?";
+
+    }
+
+    else if(msg.includes("raiva")){
+
+        resposta =
+        "Sentir raiva é algo humano. O importante é encontrar formas saudáveis de expressá-la e compreendê-la.";
+
+    }
+
+    else if(msg.includes("chorar")){
+
+        resposta =
+        "Chorar pode ser uma maneira natural de lidar com emoções difíceis. Não há problema em sentir o que você sente.";
+
+    }
+
+    let chat =
+    document.getElementById("chat");
+
+    chat.innerHTML += `
+
+    <div class="bot">
+
+        ${resposta}
+
+        <span class="hora">
+            ${obterHora()}
+        </span>
+
+    </div>
+
+    `;
+
+    chat.scrollTop =
+    chat.scrollHeight;
+
+}
+
+function limparChat(){
+
+    document.getElementById("chat")
+    .innerHTML = `
+
+    <div class="bot">
+
+        Conversa reiniciada.
+
+        <br><br>
+
+        Este continua sendo um espaço seguro para desabafar.
+
+        <br><br>
+
+        O que gostaria de compartilhar?
+
+        <span class="hora">
+
+            ${obterHora()}
+
+        </span>
+
+    </div>
+
+    `;
+
+}
+
+</script>
+
+</body>
+</html>

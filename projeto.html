@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Instituto Amparo</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    font-family:'Poppins',sans-serif;
+    overflow:hidden;
+}
+
+/* CABEÇALHO */
+
+header{
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    z-index:1000;
+
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+
+    padding:20px 8%;
+
+    background:rgba(0,0,0,0.25);
+    backdrop-filter:blur(10px);
+}
+
+.logo{
+    color:white;
+    font-size:1.5rem;
+    font-weight:700;
+}
+
+nav a{
+    color:white;
+    text-decoration:none;
+    margin-left:25px;
+    font-weight:500;
+    transition:0.3s;
+}
+
+nav a:hover{
+    opacity:0.8;
+}
+
+/* TELA INICIAL */
+
+.hero{
+    position:relative;
+    width:100%;
+    height:100vh;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+
+    overflow:hidden;
+
+    background:linear-gradient(
+    135deg,
+    #4a2099,
+    #5B21B6,
+    #8a50f0,
+    #b066f5
+);
+    
+}
+
+
+/* VIDEO */
+
+.video-bg{
+    position:absolute;
+    top:50%;
+    left:50%;
+
+    width:177.77vh;
+    min-width:100%;
+    min-height:100%;
+
+    transform:translate(-50%, -50%);
+
+    border:none;
+    pointer-events:none;
+}
+
+
+
+/* CONTEÚDO */
+
+.conteudo{
+    position:relative;
+    z-index:10;
+    color:white;
+    max-width:800px;
+    padding:20px;
+}
+
+.conteudo h1{
+    font-size:4rem;
+    margin-bottom:20px;
+}
+
+.conteudo p{
+    font-size:1.2rem;
+    line-height:1.8;
+    margin-bottom:40px;
+}
+
+/* BOTÕES */
+
+.opcoes{
+    display:flex;
+    flex-wrap:wrap;
+    justify-content:center;
+    gap:15px;
+}
+
+.opcao{
+    text-decoration:none;
+    color:white;
+
+    padding:18px 28px;
+
+    border-radius:16px;
+
+    background:rgba(255,255,255,0.15);
+
+    backdrop-filter:blur(10px);
+
+    border:1px solid rgba(255,255,255,0.25);
+
+    transition:.3s;
+}
+
+.opcao:hover{
+    transform:translateY(-5px);
+    background:rgba(255,255,255,0.25);
+}
+
+/* SAÍDA RÁPIDA */
+
+.sair{
+    position:fixed;
+    right:20px;
+    bottom:20px;
+
+    z-index:2000;
+
+    border:none;
+    cursor:pointer;
+
+    padding:12px 20px;
+
+    border-radius:12px;
+
+    color:white;
+
+    background:rgba(0,0,0,0.45);
+
+    backdrop-filter:blur(8px);
+
+    font-weight:600;
+}
+
+.sair:hover{
+    background:rgba(0,0,0,0.7);
+}
+
+/* RESPONSIVO */
+
+@media(max-width:768px){
+
+    nav{
+        display:none;
+    }
+
+    .conteudo h1{
+        font-size:2.5rem;
+    }
+
+    .conteudo p{
+        font-size:1rem;
+    }
+
+    .opcoes{
+        flex-direction:column;
+    }
+}
+
+</style>
+</head>
+<body>
+
+<header>
+
+    <div class="logo">
+        Instituto Amparo
+    </div>
+
+    <nav>
+       
+    </nav>
+
+</header>
+
+<section class="hero">
+<iframe width="560" height="315" src="https://www.youtube.com/embed/8FZlIhZSqlw?si=avfbJk09AHoqemaq" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+    <div class="overlay"></div>
+
+    <div class="conteudo">
+
+        <h1>Você não está sozinho</h1>
+
+        <p>
+            Este espaço foi criado para acolher,
+            orientar e facilitar o acesso à ajuda
+            de forma segura e acessível.
+        </p>
+
+        <div class="opcoes">
+
+            <a href="denuncia.html" class="opcao">
+                Espaço para desabafar
+            </a>
+
+            <a href="psicologico.html" class="opcao">
+                Apoio Psicológico
+            </a>
+
+            <a href="ajuda.html" class="opcao">
+                Encontrar Ajuda
+            </a>
+
+            <a href="sobre.html" class="opcao">
+                Sobre o Projeto
+            </a>
+
+        </div>
+
+    </div>
+
+</section>
+
+<button class="sair" onclick="saidaRapida()">
+    Sair Rápido (ESC)
+</button>
+
+<script>
+
+function saidaRapida(){
+    window.location.replace(
+        "https://www.google.com/search?q=previsao+do+tempo"
+    );
+}
+
+document.addEventListener("keydown", function(event){
+    if(event.key === "Escape"){
+        saidaRapida();
+    }
+});
+
+</script>
+
+</body>
+</html>
